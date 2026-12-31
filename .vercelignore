@@ -1,0 +1,7 @@
+node_modules/
+dist/
+n8n coc/
+.env
+.env.*
+*.log
+*.tsbuildinfo

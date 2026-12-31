@@ -9,6 +9,8 @@ const featured = [
     name: 'Yatrika',
     category: 'Travel & safety',
     image: yatrika,
+    width: 1900,
+    height: 882,
     alt: 'Yatrika travel community homepage with a stone bridge over a river',
     description: 'I built a travel feed that extracts trip details from posts, an AI itinerary planner and a voice-activated SOS feature powered by Whisper.',
     tools: 'Node.js, Express.js, Groq, YOLO, CLIP, spaCy, Whisper',
@@ -21,6 +23,8 @@ const featured = [
     repository: github + '/health',
     url: 'https://health-vert-three.vercel.app/login',
     image: careNav,
+    width: 1440,
+    height: 900,
     alt: 'CareNav sign-in page with patient and hospital administrator options',
     description: 'Patients can compare hospitals, estimate treatment costs and plan their care in English or Hindi. Hospital administrators have a separate sign-in option.',
   },
@@ -30,6 +34,8 @@ const featured = [
     category: 'Education',
     url: 'https://mp-burst.vercel.app/',
     image: mpBurst,
+    width: 1440,
+    height: 900,
     alt: 'MP BURST home page showing practice tests, study planning and progress tracking',
     description: 'MPPSC Prelims candidates can build practice tests from ten years of past questions, take full-length mocks and use their scores to plan what to study next.',
   },
@@ -68,7 +74,8 @@ export default function Works() {
             <a className="project-link" href={project.url} target="_blank" rel="noreferrer"
               aria-label={'Visit ' + project.name}>
               <div className="preview">
-                <img src={project.image} alt={project.alt} />
+                <img src={project.image} alt={project.alt} loading="lazy"
+                  width={project.width} height={project.height} />
                 <span className="open-project">Visit {project.name} <ArrowUpRight size={18} /></span>
               </div>
             </a>

@@ -86,7 +86,7 @@ export default function Explorations() {
     return (
       <a className="gallery-project post-card" href={post.url} target="_blank" rel="noreferrer"
         aria-label={'Read ' + post.title + ' on LinkedIn'}>
-        <img src={post.src} alt="" />
+        <img src={post.src} alt="" loading="lazy" />
         <span><Linkedin size={16} /> {post.title} <ArrowUpRight size={16} /></span>
       </a>
     )
@@ -98,7 +98,7 @@ export default function Explorations() {
     return (
       <button key={src} onClick={() => open(index)} aria-label={'Enlarge ' + title}
         className={ratio ? 'gallery-project' : undefined}>
-        <img src={src} style={{ aspectRatio: ratio }} alt="" />
+        <img src={src} style={{ aspectRatio: ratio }} alt="" loading="lazy" />
         {ratio && <span>{title} <Maximize2 size={14} /></span>}
       </button>
     )
@@ -130,7 +130,7 @@ export default function Explorations() {
         }}
         onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
         <button className="close-gallery" aria-label="Close gallery" onClick={() => dialog.current?.close()}><X /></button>
-        <img key={selected} src={images[selected].src} alt={images[selected].title} />
+        <img key={selected} src={images[selected].src} alt={images[selected].title} loading="lazy" />
         <div className="gallery-controls">
           <button aria-label="Previous image" onClick={() => change(-1)}><ArrowLeft /></button>
           <span aria-live="polite">{images[selected].title} · {selected + 1} / {images.length}</span>
